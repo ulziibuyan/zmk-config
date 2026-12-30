@@ -17,7 +17,7 @@
 #define lh0_layer 2
 #define NAV  3
 #define SYM  4
-#define BT   5
+#define kb_layer  5
 #define GAME 6
 
 // TAP_DANCE settings
@@ -46,6 +46,7 @@
 #define TD_SCLOCK   &td16   // (S)LSHIFT CAPSLOCK (Sticky shift)
 
 #define ___	&trans
+#define BT(n)   &bt BT_SEL n
 
 // include &name in keymap to use
 // FORMAT
@@ -407,7 +408,7 @@
    &kp D &hmr RCTRL H &hmr RSHIFT T &hmr RALT N &hmr RGUI S
 
    TD_QUOTE TD_ARR  &kp J  &kp K &kp X   &kp B &kp M  &kp W  &kp V  &kp Z
-                 &mo BT &mo NAV TD_SPC   &ltd rh0_layer 0 &mo SYM &mkp MCLK
+           &mo kb_layer &mo NAV TD_SPC   &ltd rh0_layer 0 &mo SYM &mkp MCLK
                         >;
 		  sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
                 };
@@ -474,20 +475,22 @@
                         >;
                 };
 
- // bt_media_layer: BT functions and media controls
-                bt_media_layer {
-// -----------------------------------------------------------------------------------------
-// |  ESC |     |     |     |     |     |   |         |     |         |     |   |      |
-// | BTCLR| BT1 | BT2 | BT3 | BT4 | BT5 |   | LFT     | PRV |  Play/P | NXT |   |      |
-// | SHFT |     |     |     |     |     |   | MUTE    | VOL-| VOL+|   |     |   |      |
-//                    | GUI |     | SPC |   | ENT     |     | ALT |
-                        bindings = <
-   &trans       &trans       &trans       &trans       &trans                &trans          &trans         &trans       &trans     &trans
-   &td_btclr &bt BT_SEL 4 &bt BT_SEL 3 &bt BT_SEL 2 &bt BT_SEL 1          &kp LEFT        &kp C_PREV     &kp C_PP     &kp C_NEXT &trans
-   &trans       &trans       &trans       &trans       &trans                &kp C_MUTE      &kp C_VOL_DN   &kp C_VOL_UP &trans     &trans
-                          	 &kp LGUI     &trans       &kp SPACE             &kp RET         &trans         &kp RALT
-                        >;
-                };
+     kb_layer {
+      bindings = <
+// ╭─────────────────────────────────────────────────╮   ╭─────────────────────────────────────────────────╮
+// │         │         │         │         │         │   │         │         │         │         │         │
+       ___      BT(5)     BT(3)     BT(1)      ___           ___       ___       ___       ___       ___
+// ├─────────┼─────────┼─────────┼─────────┼─────────┤   ├─────────┼─────────┼─────────┼─────────┼─────────┤
+// │         │         │         │         │         │   │         │         │         │         │         │
+       ___       ___       ___       ___       ___           ___       ___       ___       ___       ___
+// ├─────────┼─────────┼─────────┼─────────┼─────────┤   ├─────────┼─────────┼─────────┼─────────┼─────────┤
+// │         │         │         │         │         │   │         │         │         │         │         │
+       ___       ___       ___       ___       ___           ___       ___       ___       ___       ___
+// ╰─────────┼─────────┼─────────┼─────────┼─────────┤   ├─────────┼─────────┼─────────┼─────────┼─────────╯
+                           ___       ___       ___           ___       ___       ___
+//                     ╰─────────────────────────────╯   ╰─────────────────────────────╯
+      >;
+    };
 
     gaming_layer {
       bindings = <
